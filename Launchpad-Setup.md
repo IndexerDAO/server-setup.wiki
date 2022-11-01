@@ -1,4 +1,4 @@
-# Steps
+# Host device
 ## Install Ubuntu (From rescue)
 `installimage` 
 
@@ -53,3 +53,5 @@ nano authorized_keys
 `sudo nano /etc/ssh/sshd_config`
 * set `PasswordAuthentication no` if not already set as such
 
+# Client device
+## Taskfile
