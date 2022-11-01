@@ -22,6 +22,9 @@ PART / ext4 all
 
 `reboot`
 
+`hostname -I`
+* copy IP address for use in Launchpad configuration
+
 ## Set up basic dependencies
 
 ```
@@ -50,5 +53,3 @@ nano authorized_keys
 `sudo nano /etc/ssh/sshd_config`
 * set `PasswordAuthentication no` if not already set as such
 
-`hostname -I`
-* copy IP address for use in Launchpad configuration
