@@ -24,6 +24,7 @@ PART / ext4 all
 
 `hostname -I`
 * copy IP address for use in Launchpad configuration
+* we'll use 167.235.254.232 for this example
 
 ## Set up basic dependencies
 
@@ -94,7 +95,7 @@ all:
     hardened_ssh_port: &hardened-ssh-port 22
   hosts:
     my-first-host: # you can customise the name of your host
-      ansible_host: <ip>
+      ansible_host: 167.235.254.232
 
 init_group:
   hosts:
@@ -141,4 +142,18 @@ chmod 600 ~/.kube/config
 task releases:apply-base
 ```
 
-## TODO
+## Install Erigon, Nimbus, and Proxyd for Ethereum Goerli
+Update the configuration files in the helmfiles/release-values/eth-goerli folder to ensure they are correct. 
+
+You will need to generate a JWT and configure Erigon and Nimbus with it.
+
+`task releases:apply -- eth-goerli`
+
+## Install The Graph Goerli Indexer stack
+Update the configuration files in the helmfiles/release-values/graph-goerli folder to ensure they are correct.
+
+`task releases:apply -- graph-goerli`
+
+## Use remote-toolbox to allocate to subgraphs and begin serving requests
+TODO
+
