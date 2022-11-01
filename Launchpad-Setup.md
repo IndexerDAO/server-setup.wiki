@@ -123,3 +123,22 @@ k0s:
         # konnectivity-server is not required in a one node flat network cluster
         extra_args: "--enable-worker --no-taints --disable-components konnectivity-server"
 ```
+
+## Bootstraps host with Kubernetes
+
+```
+task hosts:apply-base
+task hosts:apply-k0s
+mkdir -p ~/.kube
+mv ~/.kube/config ~/.kube/config.backup.$(date +%s)
+cp inventory/artifacts/k0s-kubeconfig.yml ~/.kube/config
+chmod 600 ~/.kube/config
+```
+
+## Install non-Graph components of our stack
+
+```
+task releases:apply-base
+```
+
+## TODO
