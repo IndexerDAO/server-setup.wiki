@@ -47,3 +47,8 @@ nano authorized_keys
 ```
 * add public key(s) to `authorized_keys`, one key per line
 
+`sudo nano /etc/ssh/sshd_config`
+* set `PasswordAuthentication no` if not already set as such
+
+`hostname -I`
+* copy IP address for use in Launchpad configuration
