@@ -54,4 +54,30 @@ nano authorized_keys
 * set `PasswordAuthentication no` if not already set as such
 
 # Client device
-## Taskfile
+## Install Taskfile (on Ubuntu)
+```
+wget https://github.com/go-task/task/releases/download/v3.17.0/task_linux_amd64.tar.gz
+tar zxvf task_linux_amd64.tar.gz
+sudo ln -s /home/alex/task /usr/local/bin
+```
+* adjust `sudo ln ...` step to your `task` download path
+
+## Use `launchpad-starter` as declarative infrastructure template
+
+```
+git clone https://github.com/graphops/launchpad-starter my-new-infra
+cd my-new-infra
+git remote remove origin
+git remote add origin git@github.com:you/your-infra.git
+git push origin main
+```
+* update `my-new-infra` and `git@github.com:you/your-infra.git` to match your real values
+
+## Install `launchpad-core` and remaining local dependencies
+
+```
+task launchpad:setup
+git add .
+git commit -m "feat: added launchpad-core submodule"
+git push origin main
+```
