@@ -1,10 +1,10 @@
 # Host device
-## Install Ubuntu (From rescue)
-`installimage` 
+## Install Ubuntu (From [Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system))
+[`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) 
 
 `Ubuntu`
 
-`Ubuntu-2004-focal-64-minimal`
+[`Ubuntu-2004-focal-64-minimal`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/standard-images/)
 
 ```
 SWRAIDLEVEL 0
@@ -17,6 +17,7 @@ PART swap swap 128G
 PART /boot ext3 1024M
 PART / ext4 all
 ```
+* MODIFY WITH UPDATED VALUES FOR PART(s)
 
 `F10` -> `yes` -> `yes`
 
