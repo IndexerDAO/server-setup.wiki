@@ -4,71 +4,43 @@
 
 2. Run [`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) script while in ([Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system))
 
-```
-installimage -n slimdexor -r no -i images/Ubuntu-2204-jammy-amd64-base.tar.gz -d nvme0n1,nvme1n1 -p /boot:ext3:512M,lvm:vg0:all -v vg0:root:/:ext4:all
-```
 
-3. configure ssh key access from controller machine
+`installimage -n slimdexor -r no -i images/Ubuntu-2204-jammy-amd64-base.tar.gz -d nvme0n1,nvme1n1 -p /boot:ext3:512M,lvm:vg0:all -v vg0:root:/:ext4:all`
 
-
-
----
-
-## Install Ubuntu (From [Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system))
-[`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) 
-
-`Ubuntu`
-
-[`Ubuntu-2004-focal-64-minimal`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/standard-images/)
-
-```
-SWRAIDLEVEL 0
-...
-
-HOSTNAME <Our Name>
-...
-
-PART swap swap 128G 
-PART /boot ext3 1024M
-PART / ext4 all
-```
-* MODIFY WITH UPDATED VALUES FOR PART(s)
-
-`F10` -> `yes` -> `yes`
+3. Reboot your machine
 
 `reboot`
 
-`hostname -I`
-* copy IP address for use in Launchpad configuration
-* we'll use 167.235.254.232 for this example
+4. Reconnect via ssh (username/password method)
 
-## Set up basic dependencies
+5. Update system
 
 ```
 apt update && apt upgrade
-apt install build-essential
-apt install git
-apt install unzip
 ```
 
-## User management
+6. Reboot
+
+```reboot```
+
+6. Configure ssh key access from controller machine
 
 ```
-adduser paka
-usermod -aG sudo paka
-su paka
 cd ~
-mkdir .ssh
-touch .ssh/authorized_keys
 chmod 700 .ssh
 chmod 600 .ssh/authorized_keys
 cd .ssh
-nano authorized_keys
+nano authorized_keys 
 ```
 * add public key(s) to `authorized_keys`, one key per line
 
-`sudo nano /etc/ssh/sshd_config`
-* set `PasswordAuthentication no` if not already set as such
+7. Close session and try reconnecting via ssh key (no password)
+
+```ssh root@148.251.235.145```
+
+8. If ssh connection is successful, close session and move onto next stage
+
+---
 
 # Client device
 ## Install Taskfile (on Ubuntu)
