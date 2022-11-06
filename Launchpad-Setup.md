@@ -54,18 +54,21 @@ sudo ln -s /home/alex/task /usr/local/bin
 ## Use `launchpad-starter` as declarative infrastructure template
 
 ```
-git clone https://github.com/graphops/launchpad-starter my-new-infra
-cd my-new-infra
+cd IndexerDAO
+git clone https://github.com/graphops/launchpad-starter launchpad-infra
+cd launchpad-infra
 git remote remove origin
-git remote add origin git@github.com:you/your-infra.git
+```
+* Create repo in GitHub (or comparable)
+```
+git remote add origin https://github.com/IndexerDAO/launchpad-infra.git
 git push origin main
 ```
-* update `my-new-infra` and `git@github.com:you/your-infra.git` to match your real values
 
 ## Install `launchpad-core` and remaining local dependencies
 
 ```
-task launchpad:setup
+sudo task launchpad:setup
 git add .
 git commit -m "feat: added launchpad-core submodule"
 git push origin main
