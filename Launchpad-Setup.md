@@ -1,4 +1,19 @@
 # Host device
+
+1. Login to host device via ssh (username/password method)
+
+2. Run [`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) script while in ([Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system))
+
+```
+installimage -n slimdexor -r no -i images/Ubuntu-2204-jammy-amd64-base.tar.gz -d nvme0n1,nvme1n1 -p /boot:ext3:512M,lvm:vg0:all -v vg0:root:/:ext4:all
+```
+
+3. configure ssh key access from controller machine
+
+
+
+---
+
 ## Install Ubuntu (From [Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system))
 [`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) 
 
