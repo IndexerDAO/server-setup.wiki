@@ -23,7 +23,7 @@ apt update && apt upgrade
 
 ```reboot```
 
-6. Configure ssh key access from controller machine
+7. Configure ssh key access from controller machine
 
 ```
 cd ~
@@ -34,16 +34,17 @@ nano authorized_keys
 ```
 * add public key(s) to `authorized_keys`, one key per line
 
-7. Close session and try reconnecting via ssh key (no password)
+8. Close session and try reconnecting via ssh key (no password)
 
 ```ssh root@148.251.235.145```
 
-8. If ssh connection is successful, close session and move onto next stage
+9. If ssh connection is successful, close session and move onto next stage
 
 ---
 
 # Client device
-## Install Taskfile (on Ubuntu)
+1. Install Taskfile (on Ubuntu)
+
 ```
 wget https://github.com/go-task/task/releases/download/v3.17.0/task_linux_amd64.tar.gz
 tar zxvf task_linux_amd64.tar.gz
@@ -51,7 +52,7 @@ sudo ln -s /home/alex/task /usr/local/bin
 ```
 * adjust `sudo ln ...` step to your `task` download path
 
-## Use `launchpad-starter` as declarative infrastructure template
+2. Use `launchpad-starter` as declarative infrastructure template
 
 ```
 cd IndexerDAO
@@ -65,7 +66,7 @@ git remote add origin https://github.com/IndexerDAO/launchpad-infra.git
 git push origin main
 ```
 
-## Install `launchpad-core` and remaining local dependencies
+3. Install `launchpad-core` and remaining local dependencies
 
 ```
 sudo task launchpad:setup
@@ -74,7 +75,7 @@ git commit -m "feat: added launchpad-core submodule"
 git push origin main
 ```
 
-## Update `inventory/inventory.yaml` with our host IP, port, and username
+4. Update `inventory/inventory.yaml` with our host IP, port, and username
 Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/blob/main/inventory/samples/single-node.sample.yaml) template
 
 ``` yaml
@@ -117,7 +118,7 @@ k0s:
 
 ```
 
-## Bootstraps host with Kubernetes
+5. Bootstraps host with Kubernetes
 
 ```
 task hosts:apply-base -- -e ansible_ssh_port=22 -e ansible_user=root
@@ -128,7 +129,7 @@ cp inventory/artifacts/k0s-kubeconfig.yml ~/.kube/config
 chmod 600 ~/.kube/config
 ```
 
-## Install non-Graph components of our stack
+6. Install non-Graph components of our stack
 
 ```
 task releases:apply-base
