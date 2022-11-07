@@ -120,8 +120,7 @@ k0s:
 ## Bootstraps host with Kubernetes
 
 ```
-task hosts:apply-base -- -e ansible_ssh_port=22
-# Failed to connect to the host via ssh: paka@148.251.235.145: Permission denied (publickey,password).
+task hosts:apply-base -- -e ansible_ssh_port=22 -e ansible_user=root
 task hosts:apply-k0s
 mkdir -p ~/.kube
 mv ~/.kube/config ~/.kube/config.backup.$(date +%s)
@@ -134,19 +133,4 @@ chmod 600 ~/.kube/config
 ```
 task releases:apply-base
 ```
-
-## Install Erigon, Nimbus, and Proxyd for Ethereum Goerli
-Update the configuration files in the helmfiles/release-values/eth-goerli folder to ensure they are correct. 
-
-You will need to generate a JWT and configure Erigon and Nimbus with it.
-
-`task releases:apply -- eth-goerli`
-
-## Install The Graph Goerli Indexer stack
-Update the configuration files in the helmfiles/release-values/graph-goerli folder to ensure they are correct.
-
-`task releases:apply -- graph-goerli`
-
-## Use remote-toolbox to allocate to subgraphs and begin serving requests
-TODO
 
