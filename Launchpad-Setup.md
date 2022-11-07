@@ -85,12 +85,12 @@ all:
   vars:
     hardened_ssh_port: &hardened-ssh-port 1500
   hosts:
-    my-first-host: # you can customise the name of your host
+    slimdexor: # you can customise the name of your host
       ansible_host: 148.251.235.145
 
 init_group:
   hosts:
-    my-first-host:
+    slimdexor:
   vars:
     ansible_user: root
     hardened_ssh_port: *hardened-ssh-port
@@ -108,7 +108,7 @@ k0s:
   children:
     initial_controller:
       hosts:
-        my-first-host:
+        slimdexor:
       vars:
         # --no-taints removes node-role.kubernetes.io/master taint
         # so that k8s workloads can be provisioned on the controller node
@@ -120,7 +120,8 @@ k0s:
 ## Bootstraps host with Kubernetes
 
 ```
-task hosts:apply-base
+task hosts:apply-base -- -e ansible_ssh_port=22
+# Failed to connect to the host via ssh: paka@148.251.235.145: Permission denied (publickey,password).
 task hosts:apply-k0s
 mkdir -p ~/.kube
 mv ~/.kube/config ~/.kube/config.backup.$(date +%s)
