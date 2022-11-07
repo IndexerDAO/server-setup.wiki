@@ -83,10 +83,10 @@ Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/
 
 all:
   vars:
-    hardened_ssh_port: &hardened-ssh-port 22
+    hardened_ssh_port: &hardened-ssh-port 1500
   hosts:
-    my-first-host: # you can customise the name of your host
-      ansible_host: 167.235.254.232
+    my-first-host: # you can customise the name of your host
+      ansible_host: 148.251.235.145
 
 init_group:
   hosts:
@@ -95,7 +95,7 @@ init_group:
     ansible_user: root
     hardened_ssh_port: *hardened-ssh-port
     main_user: &main-user paka
-    enable_sshd_config: false # change to true to enable ssh hardening and lock port 22
+    enable_sshd_config: true # change to true to enable ssh hardening and lock port 22
     enable_lvm_config: false
 
 k0s:
@@ -114,6 +114,7 @@ k0s:
         # so that k8s workloads can be provisioned on the controller node
         # konnectivity-server is not required in a one node flat network cluster
         extra_args: "--enable-worker --no-taints --disable-components konnectivity-server"
+
 ```
 
 ## Bootstraps host with Kubernetes
