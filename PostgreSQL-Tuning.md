@@ -17,6 +17,11 @@ systemctl start postgresql-13 ###Start postgresql
 grep -i hugepages_ /proc/meminfo ###Validate changes went through
 ```
 
+## Shared buffers
+
+```
+todo
+```
 
  ## Sources
 * https://dbsguru.com/steps-to-enable-hugepages-in-postgresql/
