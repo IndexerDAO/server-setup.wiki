@@ -18,4 +18,5 @@ grep -i hugepages_ /proc/meminfo ###Validate changes went through
 ```
 
 
- 
+ ## Sources
+* https://dbsguru.com/steps-to-enable-hugepages-in-postgresql/
