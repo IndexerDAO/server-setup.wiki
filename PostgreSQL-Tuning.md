@@ -17,7 +17,7 @@ grep -i hugepagesize /proc/meminfo
 # Edit systemctl.conf
 nano /etc/sysctl.conf
 > #Hugepage setting
-> vm.nr_hugepages = Replace with rounded number of huge pages required 
+> vm.nr_hugepages = {Replace with rounded number of huge pages required} 
 
 #Stop postgres (may need to change to our specific version)
 systemctl stop postgresql-13
@@ -31,8 +31,8 @@ grep -i hugepages_total /proc/meminfo
 #Update postgresql.conf
 nano /var/lib/pgsql/13/data/postgresql.conf
 > huge_pages = on
-> work_mem = Result of GREATEST(4 x CPU cores, 100)
-> shared_buffers = Result of LEAST(RAM/2, 10GB)
+> work_mem = {Result of GREATEST(4 x CPU cores, 100)}
+> shared_buffers = {Result of LEAST(RAM/2, 10GB)}
 
 #Start postgresql
 #May need to change version of postgres
