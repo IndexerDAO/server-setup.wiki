@@ -11,28 +11,29 @@ Paka's Asus laptop running Ubuntu 20.04
     ```
     1. adjust `sudo ln ...` step to your `task` download path
 
-2. Use `launchpad-starter` as declarative infrastructure template
+1. Use `launchpad-starter` as declarative infrastructure template
 
     ```
-    cd IndexerDAO
+    cd code/IndexerDAO
     git clone https://github.com/graphops/launchpad-starter launchpad-infra
     cd launchpad-infra
     git remote remove origin
     ```
-    1. Create repo in GitHub (or comparable)
-```
-git remote add origin https://github.com/IndexerDAO/launchpad-infra.git
-git push origin main
-```
+    1. Create repo in GitHub (or comparable). Mine is called "IndexerDAO/launchpad-infra"
 
-3. Install `launchpad-core` and remaining local dependencies
+    ```
+    git remote add origin https://github.com/IndexerDAO/launchpad-infra.git
+    git push origin main
+    ```
 
-```
-sudo task launchpad:setup
-git add .
-git commit -m "feat: added launchpad-core submodule"
-git push origin main
-```
+1. Install `launchpad-core` and remaining local dependencies
+
+    ```
+    sudo task launchpad:setup
+    git add .
+    git commit -m "feat: added launchpad-core submodule"
+    git push origin main
+    ```
 
 4. Update `inventory/inventory.yaml` with our host IP, port, and username
 Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/blob/main/inventory/samples/single-node.sample.yaml) template
