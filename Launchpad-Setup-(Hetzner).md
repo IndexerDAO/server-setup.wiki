@@ -1,46 +1,23 @@
-# Host device
+# Host device 
+[Hetzner AX41-NVME](https://www.hetzner.com/dedicated-rootserver/ax41-nvme)
+
+## Setup Steps
 
 1. Activate the [Hetzner Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system/) via the [Hetzner Robot administrative panel](https://docs.hetzner.com/robot/general/overview/)
 
-1. Login to your server via ssh (username/password method)
+1. Login to your server as `root` via [`ssh`](https://en.wikipedia.org/wiki/Secure_Shell)
+    1. Username/Password method
 
-1. Run [`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) script while in ([Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system))
+1. Run [`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) script.
+    1. You may need to update script parameters to reflect your server configuration
 
-
-`installimage -n slimdexor -r no -i images/Ubuntu-2204-jammy-amd64-base.tar.gz -d nvme0n1,nvme1n1 -p /boot:ext3:512M,lvm:vg0:all -v vg0:root:/:ext4:all`
+    `
+installimage -n slimdexor -r no -i images/Ubuntu-2204-jammy-amd64-base.tar.gz -d nvme0n1,nvme1n1 -p /boot:ext3:512M,lvm:vg0:all -v vg0:root:/:ext4:all
+`
 
 1. Reboot your machine
 
-`reboot`
-
-1. Reconnect via ssh (username/password method)
-
-1. Update system
-
-```
-apt update && apt upgrade
-```
-
-1. Reboot
-
-```reboot```
-
-1. Configure ssh key access from controller machine
-
-```
-cd ~
-chmod 700 .ssh
-chmod 600 .ssh/authorized_keys
-cd .ssh
-nano authorized_keys 
-```
-* add public key(s) to `authorized_keys`, one key per line
-
-1. Close session and try reconnecting via ssh key (no password)
-
-```ssh root@148.251.235.145```
-
-1. If ssh connection is successful, close session and move onto next stage
+    `reboot`
 
 ---
 
