@@ -22,14 +22,17 @@ installimage -n slimdexor -r no -i images/Ubuntu-2204-jammy-amd64-base.tar.gz -d
 ---
 
 # Client device
+Paka's Asus laptop running Ubuntu 20.04 
+
+## Steps
 1. Install Taskfile (on Ubuntu)
 
-```
-wget https://github.com/go-task/task/releases/download/v3.17.0/task_linux_amd64.tar.gz
-tar zxvf task_linux_amd64.tar.gz
-sudo ln -s /home/alex/task /usr/local/bin
-```
-* adjust `sudo ln ...` step to your `task` download path
+    ```
+    wget https://github.com/go-task/task/releases/download/v3.17.0/task_linux_amd64.tar.gz
+    tar zxvf task_linux_amd64.tar.gz
+    sudo ln -s /home/alex/task /usr/local/bin
+    ```
+    1. adjust `sudo ln ...` step to your `task` download path
 
 2. Use `launchpad-starter` as declarative infrastructure template
 
