@@ -95,3 +95,10 @@ Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/
     task releases:apply-base
     ```
 
+1. Configure Graph Goerli Indexer Stack to connect with existing Erigon node
+
+    `todo`
+
+1. Install the Graph Goerli Indexer Stack
+
+    `task releases:apply -- graph-goerli`
