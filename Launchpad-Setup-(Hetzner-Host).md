@@ -11,7 +11,7 @@
 1. Login to your server as `root` via [`ssh`](https://en.wikipedia.org/wiki/Secure_Shell)
     1. Username/Password method
 
-    `ssh root@IP_ADDRESS_GOES_HERE`
+    `ssh root@148.251.235.145`
 
 1. Run [`installimage`](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/) script.
     1. You may need to update script parameters to reflect your server configuration as this reflects AX41-NVME specs
