@@ -35,63 +35,63 @@ Paka's Asus laptop running Ubuntu 20.04
     git push origin main
     ```
 
-4. Update `inventory/inventory.yaml` with our host IP, port, and username
+1. Update `inventory/inventory.yaml` with our host IP, port, and username
 Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/blob/main/inventory/samples/single-node.sample.yaml) template
 
-``` yaml
-# Example of an inventory for single host that will be configured
-# as both the Kubernetes master and as a Kubernetes worker node
-
-all:
-  vars:
-    hardened_ssh_port: &hardened-ssh-port 1500
-  hosts:
-    slimdexor: # you can customise the name of your host
-      ansible_host: 148.251.235.145
-
-init_group:
-  hosts:
-    slimdexor:
-  vars:
-    ansible_user: root
-    hardened_ssh_port: *hardened-ssh-port
-    main_user: &main-user paka
-    enable_sshd_config: true # change to true to enable ssh hardening and lock port 22
-    enable_lvm_config: false
-
-k0s:
-  vars:
-    ansible_user: *main-user
-    become: true
-    k0s_version: v1.24.6+k0s.0
-    k0s_use_custom_config: false
-    ansible_ssh_port: *hardened-ssh-port
-  children:
-    initial_controller:
+    ``` yaml
+    # Example of an inventory for single host that will be configured
+    # as both the Kubernetes master and as a Kubernetes worker node
+    
+    all:
+      vars:
+        hardened_ssh_port: &hardened-ssh-port 1500
+      hosts:
+        slimdexor: # you can customise the name of your host
+          ansible_host: 148.251.235.145
+    
+    init_group:
       hosts:
         slimdexor:
       vars:
-        # --no-taints removes node-role.kubernetes.io/master taint
-        # so that k8s workloads can be provisioned on the controller node
-        # konnectivity-server is not required in a one node flat network cluster
-        extra_args: "--enable-worker --no-taints --disable-components konnectivity-server"
+        ansible_user: root
+        hardened_ssh_port: *hardened-ssh-port
+        main_user: &main-user paka
+        enable_sshd_config: true # change to true to enable ssh hardening and lock port 22
+        enable_lvm_config: false
+    
+    k0s:
+      vars:
+        ansible_user: *main-user
+        become: true
+        k0s_version: v1.24.6+k0s.0
+        k0s_use_custom_config: false
+        ansible_ssh_port: *hardened-ssh-port
+      children:
+        initial_controller:
+          hosts:
+            slimdexor:
+          vars:
+            # --no-taints removes node-role.kubernetes.io/master taint
+            # so that k8s workloads can be provisioned on the controller node
+            # konnectivity-server is not required in a one node flat network cluster
+            extra_args: "--enable-worker --no-taints --disable-components konnectivity-server"
+    
+    ```
 
-```
+1. Bootstraps host with Kubernetes
 
-5. Bootstraps host with Kubernetes
+    ```
+    task hosts:apply-base -- -e ansible_ssh_port=22 -e ansible_user=root
+    task hosts:apply-k0s
+    mkdir -p ~/.kube
+    mv ~/.kube/config ~/.kube/config.backup.$(date +%s)
+    cp inventory/artifacts/k0s-kubeconfig.yml ~/.kube/config
+    chmod 600 ~/.kube/config
+    ```
 
-```
-task hosts:apply-base -- -e ansible_ssh_port=22 -e ansible_user=root
-task hosts:apply-k0s
-mkdir -p ~/.kube
-mv ~/.kube/config ~/.kube/config.backup.$(date +%s)
-cp inventory/artifacts/k0s-kubeconfig.yml ~/.kube/config
-chmod 600 ~/.kube/config
-```
+1. Install non-Graph components of our stack
 
-6. Install non-Graph components of our stack
-
-```
-task releases:apply-base
-```
+    ```
+    task releases:apply-base
+    ```
 
