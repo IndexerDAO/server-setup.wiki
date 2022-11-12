@@ -77,6 +77,13 @@ Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/
             extra_args: "--enable-worker --no-taints --disable-components konnectivity-server"
     
     ```
+1. Remove old fingerprint from `~/.ssh/known_hosts`
+    ```
+    nano `~/.ssh/known_hosts`
+    ctrl + k
+    crtl + x
+    y
+    ```
 
 1. Bootstraps host with Kubernetes
 
