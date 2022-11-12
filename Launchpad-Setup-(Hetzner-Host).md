@@ -23,3 +23,12 @@ installimage -n slimdexor -r no -i images/Ubuntu-2204-jammy-amd64-base.tar.gz -d
 1. Reboot your machine
 
     `reboot`
+
+1. Add your public ssh key to the server
+
+    ```
+    nano ~/.ssh/authorized_keys
+    #add your public key
+    ctrl + x
+    y
+    ```
