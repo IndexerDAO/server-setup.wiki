@@ -102,9 +102,23 @@ Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/
     task releases:apply-base
     ```
 
-1. Configure Graph Goerli Indexer Stack to connect with existing Erigon node
+1. Configure Graph Goerli Indexer Stack to connect with existing Erigon node (Alchemy)
 
-    `todo`
+    Update the configuration files in the helmfiles/release-values/graph-goerli folder to ensure they are correct.
+    * ./helmfiles/release-values/graph-goerli/graph-operator-mnemonic.yaml
+        * `resources`
+    * ./helmfiles/release-values/graph-goerli/graph-node.yaml
+        * `chains.mainnet.provider.url`
+    * ./helmfiles/release-values/graph-goerli/graph-network-indexer.yaml
+        * `indexerDefaults.config.ethereum`
+        * `indexerDefaults.config.indexer-address`
+        * `indexerAgent.config.public-indexer-url`
+        * `indexerAgent.config.network-subgraph-deployment`
+        * `indexerAgent.config.dai-contract`
+        * `indexerAgent.config.epoch-subgraph-endpoint`
+        * `indexerService.config.client-signer-address`
+
+
 
 1. Install the Graph Goerli Indexer Stack
 
