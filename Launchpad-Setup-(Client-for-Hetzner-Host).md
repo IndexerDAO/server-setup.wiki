@@ -117,10 +117,10 @@ Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/
         * `indexerDefaults.config.ethereum`
         * `indexerDefaults.config.indexer-address`
         * `indexerAgent.config.public-indexer-url`
-        * `indexerAgent.config.network-subgraph-deployment`
-        * `indexerAgent.config.dai-contract`
-        * `indexerAgent.config.epoch-subgraph-endpoint`
-        * `indexerService.config.client-signer-address`
+        * `indexerAgent.config.network-subgraph-deployment`: QmeTrzKtD7fuNScLZFE4QtcmFqNfcePRumkHNdZhoZSA3G
+        * `indexerAgent.config.dai-contract`: 0x9e7e607afd22906f7da6f1ec8f432d6f244278be
+        * `indexerAgent.config.epoch-subgraph-endpoint`: https://api.thegraph.com/subgraphs/name/graphprotocol/goerli-epoch-block-oracle
+        * `indexerService.config.client-signer-address`: 0xe1EC4339019eC9628438F8755f847e3023e4ff9c
 
 
 
