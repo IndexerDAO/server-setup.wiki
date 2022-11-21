@@ -104,6 +104,10 @@ Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/
 
 1. Configure Graph Goerli Indexer Stack to connect with existing Erigon node (Alchemy)
 
+    Generate a SealedSecret encryptedData key with the "utils:seal-secrets" task
+    * `task utils:seal-secrets -- -n graph-goerli -s graph-operator-mnemonic -k mnemonic -v "your mnemonic words"`
+
+
     Update the configuration files in the helmfiles/release-values/graph-goerli folder to ensure they are correct.
     * ./helmfiles/release-values/graph-goerli/graph-operator-mnemonic.yaml
         * `resources`
