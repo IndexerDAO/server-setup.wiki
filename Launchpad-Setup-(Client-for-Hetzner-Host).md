@@ -109,14 +109,14 @@ Using [`single_node.sample.yaml`](https://github.com/graphops/launchpad-starter/
 
 
     Update the configuration files in the helmfiles/release-values/graph-goerli folder to ensure they are correct.
-    * ./helmfiles/release-values/graph-goerli/graph-operator-mnemonic.yaml
-        * `resources`
-    * ./helmfiles/release-values/graph-goerli/graph-node.yaml
-        * `chains.mainnet.provider.url`
-    * ./helmfiles/release-values/graph-goerli/graph-network-indexer.yaml
-        * `indexerDefaults.config.ethereum`
-        * `indexerDefaults.config.indexer-address`
-        * `indexerAgent.config.public-indexer-url`
+    * [./helmfiles/release-values/graph-goerli/graph-operator-mnemonic.yaml](https://github.com/graphops/launchpad-starter/blob/main/helmfiles/release-values/graph-goerli/graph-network-indexer.yaml)
+        * `resources`: "RECOMMENDED, safe to commit" option
+    * [./helmfiles/release-values/graph-goerli/graph-node.yaml](https://github.com/graphops/launchpad-starter/blob/main/helmfiles/release-values/graph-goerli/graph-node.yaml)
+        * `chains.mainnet.provider.url`: Alchemy Node URL
+    * [./helmfiles/release-values/graph-goerli/graph-network-indexer.yaml](https://github.com/graphops/launchpad-starter/blob/main/helmfiles/release-values/graph-goerli/graph-network-indexer.yaml)
+        * `indexerDefaults.config.ethereum`: Do I need to change this?
+        * `indexerDefaults.config.indexer-address`: Indexer wallet address
+        * `indexerAgent.config.public-indexer-url`: Alchemy Node URL
         * `indexerAgent.config.network-subgraph-deployment`: QmeTrzKtD7fuNScLZFE4QtcmFqNfcePRumkHNdZhoZSA3G
         * `indexerAgent.config.dai-contract`: 0x9e7e607afd22906f7da6f1ec8f432d6f244278be
         * `indexerAgent.config.epoch-subgraph-endpoint`: https://api.thegraph.com/subgraphs/name/graphprotocol/goerli-epoch-block-oracle
