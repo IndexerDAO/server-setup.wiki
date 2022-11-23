@@ -1,6 +1,8 @@
 1. Create two new Ethereum accounts
     * one for Indexer account to stake GRT in the protocol
-    * one for Operator to perform actions on behalf of indexer (allocation management, etc.)
+        * our testing Indexer account: `0x6847b21FA39A2Ee46b0Cbba4C52c67d0Aa1ea4F9`
+    * one for Operator to perform actions on behalf of indexer (allocation management, etc.): 
+        * our testing Operator account: `0x8ce7E1cDE39ba28C5dE9e122df85DE0CAc0de8Ce`
 
 1. Generate mnemonics for the two new Ethereum accounts
     * Visit https://iancoleman.io/bip39/ for a tool that does this
