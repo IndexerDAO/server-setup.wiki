@@ -1,14 +1,9 @@
-1. Create two new Ethereum accounts
-    * one for Indexer account to stake GRT in the protocol
-        * our testing Indexer account: `0x6847b21FA39A2Ee46b0Cbba4C52c67d0Aa1ea4F9`
-    * one for Operator to perform actions on behalf of indexer (allocation management, etc.): 
-        * our testing Operator account: `0x8ce7E1cDE39ba28C5dE9e122df85DE0CAc0de8Ce`
-
-1. Generate mnemonics for the two new Ethereum accounts
+1. Generate mnemonics for two new Ethereum accounts
     * Visit https://iancoleman.io/bip39/ for a tool that does this
         * Set the "Coin" to "ETH - Ethereum"
         * Click Generate
         * Take note of the mnemonics and all details for the first derived address
+        * https://github.com/IndexerDAO/launchpad-mnemonics
 
 1. Fund the accounts
     * Indexer account
