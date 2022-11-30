@@ -49,9 +49,15 @@ WantedBy=default.target
 Create JSON Web Token (JWT)
 * `openssl rand -hex 32 | tr -d "\n" > "/tmp/jwtsecret"`
 
+---
 
-## Useful commands
-Show currently running services
-* `systemctl --type=service`
+## Useful commands for Nethermind maintenance
+Stop nethermind
+* `sudo systemctl stop nethermind`
+
+
+Delete nethermind ub `/usr/local/bin` and `/var/lib/`
+* `sudo rm -rf nethermind`
+
 
 
