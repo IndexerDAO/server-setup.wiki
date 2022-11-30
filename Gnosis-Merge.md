@@ -22,6 +22,8 @@ ExecStart=/usr/local/bin/nethermind/Nethermind.Runner \
   --Metrics.Enabled true \
   --TraceStore.Enabled true \
   --TraceStore.BlocksToKeep 0 \
+  --execution-endpoints https://127.0.0.1:8551 \
+  --jwt-secrets="/var/lib/jwtsecret/jwtgnosis.hex" \
   --TraceStore.TraceTypes Trace,Rewards \
   --Network.P2PPort 40403 \
   --Network.DiscoveryPort 40403
