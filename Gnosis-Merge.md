@@ -12,6 +12,7 @@ All datafiles
 * `/var/lib`
 
 ---
+## Nethermind
 
 [Nethermind 1.14.6](https://github.com/NethermindEth/nethermind/releases/tag/1.14.6)
 
@@ -51,9 +52,37 @@ WantedBy=default.target
 
 ---
 
+## Lighthouse
+
 [Lighthouse v3.3](https://github.com/sigp/lighthouse/releases/tag/v3.3.0)
 
 [Run Beacon Node: Lighthouse](https://docs.gnosischain.com/node/guide/beacon/lighthouse)
+
+``` service
+[Unit]
+Description=Lighthouse Consensus Client BN (Mainnet)
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=lighthousegnosis
+Group=lighthousegnosis
+Type=simple
+Restart=always
+RestartSec=5
+ExecStart=/usr/local/bin/lighthouse bn \
+  --datadir /var/lib/lighthouse \
+  --http \
+  --http-address=0.0.0.0
+  --execution-endpoint http://localhost:9951 \
+  --execution-jwt /var/lib/jwtsecret/jwt.hex \
+  --checkpoint-sync-url <REPLACE WITH REAL URL> \
+  --network mainnet \
+  --metrics
+[Install]
+WantedBy=multi-user.target
+```
+
+
 
 ---
 
