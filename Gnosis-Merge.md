@@ -25,9 +25,6 @@ ExecStart=/usr/local/bin/nethermind/Nethermind.Runner \
   --JsonRpc.JwtSecretFile=/var/lib/jwtsecret/nethermind/jwt.hex \
   --JsonRpc.Enabled true \
   --JsonRpc.Timeout 20000 \
-  --JsonRpc.Host 127.0.0.1 \
-  --JsonRpc.Port 9545 \
-  --JsonRpc.EnabledModules Eth,Trace,TxPool,Web3,Personal,Proof,Net,Parity,Health,Rpc
   --TraceStore.TraceTypes Trace,Rewards \
   --Network.P2PPort 40403 \
   --Network.DiscoveryPort 40403
@@ -38,7 +35,7 @@ ExecStart=/usr/local/bin/nethermind/Nethermind.Runner \
 WantedBy=default.target
 ```
 
-
+---
 
 
 > You need to nuke the db and sync again from scratch
