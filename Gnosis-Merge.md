@@ -1,3 +1,18 @@
+## Useful files/folders
+Erigon Lighthouse Beacon Service file
+* `/etc/systemd/system/lighthousebeacon.service`
+
+All service files
+* `/etc/systemd/system/ `
+
+All binaries
+* `/usr/local/bin`
+
+All datafiles
+* `/var/lib`
+
+---
+
 [Nethermind 1.14.6](https://github.com/NethermindEth/nethermind/releases/tag/1.14.6)
 
 Add `--TraceStore.Enabled true --TraceStore.BlocksToKeep 0 --TraceStore.TraceTypes Trace,Rewards` to `/etc/systemd/system/nethermind.service` 
