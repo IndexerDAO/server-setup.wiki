@@ -34,3 +34,9 @@ Update permission of directory to lighthousegnosis user
 Open ports
 * `sudo ufw allow 9901/tcp`
 * `sudo ufw allow 9001/udp`
+
+Enable and start nethermind and lighthousegnosis services
+* `sudo systemctl enable lighthousegnosis`
+* `sudo systemctl start lighthousegnosis`
+* `sudo systemctl enable nethermind`
+* `sudo systemctl start nethermind`
