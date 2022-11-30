@@ -8,3 +8,8 @@ Tips from Vince:
 Action items for Paka:
 * Where do we put `--trace-db` part for nethermind? (we are configuring out of .cfg or .service file and not cli args)
 Looks like we have trace enabled already
+
+
+https://docs.nethermind.io/nethermind/first-steps-with-nethermind/running-nethermind-post-merge#jsonrpc-configuration-module
+
+https://github.com/IndexerDAO/server-setup/blob/main/README.md
