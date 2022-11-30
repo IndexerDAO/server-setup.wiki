@@ -1,3 +1,5 @@
+Release: https://github.com/NethermindEth/nethermind/releases/tag/1.14.6
+
 Add `--TraceStore.Enabled true --TraceStore.BlocksToKeep 0 --TraceStore.TraceTypes Trace,Rewards` to `/etc/systemd/system/nethermind.service` 
 * see https://github.com/IndexerDAO/server-setup/blob/main/README.md 
 
