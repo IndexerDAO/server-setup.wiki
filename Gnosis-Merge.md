@@ -22,7 +22,6 @@ ExecStart=/usr/local/bin/nethermind/Nethermind.Runner \
   --Metrics.Enabled true \
   --TraceStore.Enabled true \
   --TraceStore.BlocksToKeep 0 \
-  --JsonRpc.JwtSecretFile=/var/lib/jwtsecret/nethermind/jwt.hex \
   --JsonRpc.Enabled true \
   --JsonRpc.Timeout 20000 \
   --TraceStore.TraceTypes Trace,Rewards \
