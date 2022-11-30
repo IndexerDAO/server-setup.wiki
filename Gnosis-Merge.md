@@ -42,6 +42,8 @@ WantedBy=default.target
 
 [Lighthouse v3.3](https://github.com/sigp/lighthouse/releases/tag/v3.3.0)
 
+[Run Beacon Node: Lighthouse](https://docs.gnosischain.com/node/guide/beacon/lighthouse)
+
 ---
 
 Create JSON Web Token (JWT)
