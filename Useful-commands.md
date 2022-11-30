@@ -36,6 +36,7 @@ Open ports
 * `sudo ufw allow 9001/udp`
 
 Enable and start nethermind and lighthousegnosis services
+* `sudo systemctl daemon-reload`
 * `sudo systemctl enable lighthousegnosis`
 * `sudo systemctl start lighthousegnosis`
 * `sudo systemctl enable nethermind`
