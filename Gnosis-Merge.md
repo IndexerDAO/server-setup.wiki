@@ -55,18 +55,8 @@ WantedBy=default.target
 
 ---
 
-Create JSON Web Token (JWT)
-* `openssl rand -hex 32 | tr -d "\n" > "/tmp/jwtsecret"`
-
----
-
-## Useful commands for Nethermind maintenance
-Stop nethermind
-* `sudo systemctl stop nethermind`
-
-
-Delete nethermind ub `/usr/local/bin` and `/var/lib/`
-* `sudo rm -rf nethermind`
-
-
-
+## Resources
+* https://docs.nethermind.io/nethermind/nodes-and-the-merge/nethermind-changes
+* https://docs.nethermind.io/nethermind/first-steps-with-nethermind/running-nethermind-post-merge
+* https://github.com/kw1knode/nethermind_gnosis_bash/blob/main/xdai_start.sh
+* https://thegraphfoundation.notion.site/Phase-1-5-Preparing-for-Gnosis-merge-and-The-Graph-s-decentralized-network-48f4f5d684ed4379abe2256579d93ae3
