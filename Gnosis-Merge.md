@@ -58,6 +58,8 @@ WantedBy=default.target
 
 [Run Beacon Node: Lighthouse](https://docs.gnosischain.com/node/guide/beacon/lighthouse)
 
+`/etc/systemd/system/lighthousegnosis.service`
+
 ``` service
 [Unit]
 Description=Lighthouse Consensus Client BN (Mainnet)
@@ -69,14 +71,13 @@ Group=lighthousegnosis
 Type=simple
 Restart=always
 RestartSec=5
-ExecStart=/usr/local/bin/lighthouse bn \
-  --datadir /var/lib/lighthouse \
+ExecStart=/usr/local/bin/lighthousegnosis bn \
+  --datadir /var/lib/lighthousegnosis \
   --http \
   --http-address=0.0.0.0
   --execution-endpoint http://localhost:9951 \
-  --execution-jwt /var/lib/jwtsecret/jwt.hex \
-  --checkpoint-sync-url <REPLACE WITH REAL URL> \
-  --network mainnet \
+  --execution-jwt /var/lib/jwtsecretgnosis/jwtgnosis.hex \
+  --network gnosis \
   --metrics
 [Install]
 WantedBy=multi-user.target
