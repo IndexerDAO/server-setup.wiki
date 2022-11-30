@@ -31,6 +31,9 @@ ExecStart=/usr/local/bin/nethermind/Nethermind.Runner \
   --TraceStore.TraceTypes Trace,Rewards \
   --Network.P2PPort 40403 \
   --Network.DiscoveryPort 40403
+  --JsonRpc.EnginePort=9951 \
+  --JsonRpc.EngineHost="127.0.0.1" \
+  --JsonRpc.JwtSecretFile="/var/lib/jwtsecretgnosis/jwtgnosis.hex" \
 [Install]
 WantedBy=default.target
 ```
