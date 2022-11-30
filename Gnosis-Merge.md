@@ -1,7 +1,6 @@
-Release: https://github.com/NethermindEth/nethermind/releases/tag/1.14.6
+[Nethermind 1.14.6](https://github.com/NethermindEth/nethermind/releases/tag/1.14.6)
 
 Add `--TraceStore.Enabled true --TraceStore.BlocksToKeep 0 --TraceStore.TraceTypes Trace,Rewards` to `/etc/systemd/system/nethermind.service` 
-* see https://github.com/IndexerDAO/server-setup/blob/main/README.md 
 
 ```service
 [Unit]
@@ -38,6 +37,10 @@ WantedBy=default.target
 > It doesn't retroactively build the trace db
 > 
 > -[Payne](https://discord.com/channels/438038660412342282/1021729666156994640/1046413366824017952)
+
+---
+
+[Lighthouse v3.3](https://github.com/sigp/lighthouse/releases/tag/v3.3.0)
 
 ---
 
