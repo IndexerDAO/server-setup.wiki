@@ -50,4 +50,8 @@ Create JSON Web Token (JWT)
 * `openssl rand -hex 32 | tr -d "\n" > "/tmp/jwtsecret"`
 
 
+## Useful commands
+Show currently running services
+* `systemctl --type=service`
+
 
