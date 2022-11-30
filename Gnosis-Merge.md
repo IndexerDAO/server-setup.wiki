@@ -76,6 +76,7 @@ ExecStart=/usr/local/bin/lighthousegnosis bn \
   --http \
   --http-address=0.0.0.0
   --execution-endpoint http://localhost:9951 \
+  --checkpointSyncUrl https://checkpoint.gnosischain.com/ \
   --execution-jwt /var/lib/jwtsecretgnosis/jwtgnosis.hex \
   --network gnosis \
   --metrics
