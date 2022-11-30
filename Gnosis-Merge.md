@@ -51,15 +51,6 @@ WantedBy=default.target
 
 ---
 
-
-> You need to nuke the db and sync again from scratch
-> 
-> It doesn't retroactively build the trace db
-> 
-> -[Payne](https://discord.com/channels/438038660412342282/1021729666156994640/1046413366824017952)
-
----
-
 [Lighthouse v3.3](https://github.com/sigp/lighthouse/releases/tag/v3.3.0)
 
 [Run Beacon Node: Lighthouse](https://docs.gnosischain.com/node/guide/beacon/lighthouse)
