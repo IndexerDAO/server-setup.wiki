@@ -30,3 +30,10 @@ Create directory
 
 Update permission of directory to lighthousegnosis user
 * `sudo chown -R lighthousegnosis:lighthousegnosis /var/lib/lighthousegnosis/beacon`
+
+
+
+
+
+Location of Erigon lighthouse service file
+* `/etc/systemd/system/lighthousebeacon.service`
