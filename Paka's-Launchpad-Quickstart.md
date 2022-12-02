@@ -1,4 +1,3 @@
-# Paka's quick-start
 ## Practical prerequisites
 ### Read [the docs about Indexers](https://thegraph.com/docs/en/network/indexing/)
 It may take a few tries since it's dense material
