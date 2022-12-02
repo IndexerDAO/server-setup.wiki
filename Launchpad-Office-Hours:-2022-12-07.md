@@ -13,8 +13,9 @@ You must be running Ubuntu 22.04 LTS
 
 * SSH access must be configured with public key authentication on root
     * `ssh-keygen -t rsa` to create ssh key pair on your client device
+    * (Optional): `nano ~/.ssh/known_hosts`, `ctrl + k`, `ctrl + x`, `y` to remove old host ssh fingerprint(s) from `known_hosts` on client
     * `ssh root@148.251.235.145` login to your host(s) via ssh (username/password method)
-    * `nano ~/.ssh/authorized_keys` on your host device(s) then paste in your public ssh key from client device
+    * `nano ~/.ssh/authorized_keys` on your host device(s) then paste in your new public ssh key from client device
         * `ctrl + x` then `y` to save changes
 
 ### GitHub account
@@ -22,4 +23,15 @@ Will create a repository to host our version-controlled infrastructure configura
 
 ## Install tooling dependencies on your client device
 ### Taskfile
+Releases: https://github.com/go-task/task/releases
+
+On my Ubuntu client:
+``` bash
+wget https://github.com/go-task/task/releases/download/v3.17.0/task_linux_amd64.tar.gz
+tar zxvf task_linux_amd64.tar.gz
+sudo ln -s /home/alex/task /usr/local/bin # change depending on your download path
+```
+
+### Launchpad-Starter
+
 
