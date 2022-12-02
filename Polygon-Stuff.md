@@ -3,7 +3,9 @@
 * [Who is a Validator](https://wiki.polygon.technology/docs/maintain/polygon-basics/who-is-validator)
 * [Polygon PoS Architecture](https://wiki.polygon.technology/docs/home/architecture/polygon-architecture)
 * [The Architecture of Polygon](https://wiki.polygon.technology/docs/pos/polygon-architecture/)
-
+* [Run a full node with Binaries](https://wiki.polygon.technology/docs/develop/network-details/full-node-binaries)
+* [Run a full node with Docker](https://wiki.polygon.technology/docs/develop/network-details/full-node-docker/)
+* [Run a full node with Ansible](https://wiki.polygon.technology/docs/develop/network-details/full-node-deployment)
 
 #### [Heimdall](https://wiki.polygon.technology/docs/pos/heimdall/overview/)
 * [GitHub Repo](https://github.com/maticnetwork/heimdall)
