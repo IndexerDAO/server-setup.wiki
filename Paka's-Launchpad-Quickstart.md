@@ -58,7 +58,7 @@ git commit -m "feat: added launchpad-core submodule"
 git push origin main
 ```
 
-Update inventory/inventory.yaml with our host IP, port, and username Using [single_node.sample.yaml](https://github.com/graphops/launchpad-starter/blob/main/inventory/samples/single-node.sample.yaml) template
+Update `inventory/inventory.yaml` with our host IP, port, and username using [single_node.sample.yaml](https://github.com/graphops/launchpad-starter/blob/main/inventory/samples/single-node.sample.yaml) template
 
 ``` yaml
 # Example of an inventory for single host that will be configured
@@ -101,4 +101,19 @@ k0s:
 
 Bootstraps host with Kubernetes
 
+``` bash
+task hosts:apply-base -- -e ansible_ssh_port=22 -e ansible_user=root
+task hosts:apply-k0s
+mkdir -p ~/.kube
+mv ~/.kube/config ~/.kube/config.backup.$(date +%s)
+cp inventory/artifacts/k0s-kubeconfig.yml ~/.kube/config
+chmod 600 ~/.kube/config
+```
+
 Install non-Graph components of our stack
+
+``` bash
+task releases:apply-base
+```
+
+Polygon?!?!
