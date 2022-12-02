@@ -22,9 +22,9 @@ Will create a repository to host our version-controlled infrastructure configura
 
 ## Install tooling dependencies on your client device
 ### Taskfile
-Releases: https://github.com/go-task/task/releases
+Releases can be found here: https://github.com/go-task/task/releases
 
-On my Ubuntu client:
+Steps on my Ubuntu client with `v3.17.0`:
 ``` bash
 wget https://github.com/go-task/task/releases/download/v3.17.0/task_linux_amd64.tar.gz
 tar zxvf task_linux_amd64.tar.gz
@@ -32,5 +32,17 @@ sudo ln -s /home/alex/task /usr/local/bin # change depending on your download pa
 ```
 
 ### Launchpad-Starter
+Clone Launchpad-Starter to your client device
 
+``` bash
+cd code/IndexerDAO/LOH
+git clone https://github.com/graphops/launchpad-starter launchpad-office-hours
+cd launchpad-office-hours
+git remote remove origin
+```
 
+Create GitHub repo to host your infrastructure configuration and commit initial files
+``` bash
+git remote add origin https://github.com/IndexerDAO/launchpad-office-hours.git
+git push origin main
+```
