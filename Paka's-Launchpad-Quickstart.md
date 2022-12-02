@@ -26,6 +26,7 @@ Releases can be found here: https://github.com/go-task/task/releases
 
 Steps on my Ubuntu client with `v3.17.0`:
 ``` bash
+cd ~
 wget https://github.com/go-task/task/releases/download/v3.17.0/task_linux_amd64.tar.gz
 tar zxvf task_linux_amd64.tar.gz
 sudo ln -s /home/alex/task /usr/local/bin # change depending on your download path
@@ -44,5 +45,15 @@ git remote remove origin
 Create GitHub repo to host your infrastructure configuration and commit initial files
 ``` bash
 git remote add origin https://github.com/IndexerDAO/launchpad-office-hours.git
+git push origin main
+```
+
+### Launchpad-Core
+Install launchpad-core submodule, commit changes to git, and push to GitHub
+
+``` bash
+sudo task launchpad:setup
+git add .
+git commit -m "feat: added launchpad-core submodule"
 git push origin main
 ```
