@@ -8,6 +8,7 @@
           > Except for a longer withdrawal and deposit time on the polygon bridge, there will be no impact on Polygon's infrastructure suppliers.
 
 ## Polygon on Erigon
+* https://www.notion.so/Polygon-RPC-using-Erigon-77a651bd46544df5b59ed49f17289f7e
 * https://forum.polygon.technology/t/bor-consensus-support-on-erigon/9338
 * https://polygontechnology.notion.site/Erigon-Usage-Guide-64be30e49b894ed8b3c6b3da8300acfb
 * https://github.com/ledgerwatch/erigon
