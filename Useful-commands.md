@@ -41,3 +41,32 @@ Enable and start nethermind and lighthousegnosis services
 * `sudo systemctl start lighthousegnosis`
 * `sudo systemctl enable nethermind`
 * `sudo systemctl start nethermind`
+
+Delete NVME partitions
+``` bash
+delete_partitions() {
+ if [ "$1" ]; then
+  # clean RAID information for every partition not only for the blockdevice
+  for raidmember in $(sfdisk -l "$1" | grep -o "${1}p\?[0-9]\+"); do
+    mdadm -q --zero-superblock "$raidmember" 
+  done
+  # clean RAID information in superblock of blockdevice
+  mdadm -q --zero-superblock "$1" 
+
+  # delete GPT and MBR
+  sgdisk -Z "$1" 
+
+  # clean mbr boot code
+  dd if=/dev/zero of="$1" bs=512 count=1 status=none ; EXITCODE=$?
+
+  # re-read partition table
+  partprobe 
+
+  return $EXITCODE
+ fi
+}
+
+delete_partitions /dev/nvme0n1
+delete_partitions /dev/nvme1n1
+
+``` 
